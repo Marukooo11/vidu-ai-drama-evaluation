@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vidu 模型评测报告 · AI剧方向</title>
+<title>生成式视频模型评测调研报告</title>
 <style>
 /* ─── Design tokens ─── */
 :root {
@@ -571,7 +571,7 @@ footer {
 <body>
 
 <header>
-  <div class="nav-brand">Vidu 模型评测 · AI剧方向 · 2026-08</div>
+  <div class="nav-brand">生成式视频模型评测调研 · AI剧方向 · 2026-08</div>
   <div class="nav-right">
     <div class="edit-notice">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -585,12 +585,12 @@ footer {
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-eyebrow">竞品评测报告 · 公开数据交叉验证 + 同 Prompt 定性 Case</div>
-    <h1 class="hero-title"><span class="hl">Vidu Q3 Drama</span> 竞争力评测<br>对标 SeedDance 2.5 与可灵AI 3.0</h1>
-    <p class="hero-sub" contenteditable="true">本报告以Vidu为评测主体，在AI剧（短剧/漫剧）场景下对标SeedDance 2.5与可灵AI 3.0。所有评分均标注数据来源与置信度，缺陷分析基于第三方实测报告交叉验证，并给出Vidu相对竞品的差距项与保持项。报告不含厂商内部数据，全部结论可溯源。</p>
+    <div class="hero-eyebrow">AI短剧 / 漫剧生产场景 · 公开数据交叉验证 + 同 Prompt 定性 Case</div>
+    <h1 class="hero-title"><span class="hl">生成式视频模型</span>评测调研报告</h1>
+    <p class="hero-sub" contenteditable="true">本报告围绕AI剧（短剧/漫剧）生产场景，对Vidu Q3 Drama、SeedDance 2.5与可灵AI 3.0展开横向调研。所有评分均标注数据来源与置信度，模型特征与缺陷分析基于官方参数、公开盲测榜单和多家第三方实测交叉验证，并补充同Prompt定性样本。报告不含厂商内部数据，全部结论可溯源。</p>
     <div class="hero-meta">
-      <div class="meta-chip">评测主体 <span>Vidu Q3 / Q3 Drama</span></div>
-      <div class="meta-chip">竞品 <span>SeedDance 2.5 · 可灵3.0 Omni</span></div>
+      <div class="meta-chip">调研对象 <span>Vidu · SeedDance · 可灵AI</span></div>
+      <div class="meta-chip">研究方法 <span>桌面研究 · 同Prompt Case</span></div>
       <div class="meta-chip">场景 <span>AI短剧 / 漫剧生产</span></div>
       <div class="meta-chip">数据截止 <span>2026年8月</span></div>
     </div>
@@ -613,8 +613,7 @@ footer {
   <section>
     <div class="section-label">模型概况</div>
     <div class="model-grid">
-      <div class="model-card primary">
-        <div class="primary-badge">评测主体</div>
+      <div class="model-card">
         <div class="model-logo logo-vidu">V</div>
         <div class="model-name">Vidu</div>
         <div class="model-maker">生数科技 · 清华系团队</div>
@@ -812,9 +811,9 @@ footer {
     <p class="section-note">三个可查证的落地案例，用于校准"参数领先"和"生产可用"之间的差距。</p>
     <div class="case-grid">
       <div class="case-card">
-        <div class="case-eyebrow" style="color:var(--seed)">竞品标杆 · SeedDance生态</div>
+        <div class="case-eyebrow" style="color:var(--seed)">公开案例 · SeedDance生态</div>
         <div class="case-title" contenteditable="true">《万寿独尊》60集漫剧</div>
-        <div class="case-body" contenteditable="true">字节小云雀短剧Agent（搭载Seedance 2.0）帮助创友传媒完成60集漫剧制作。这是目前公开报道中AI剧最强的效率数据，也是Vidu生态需要对标的基准线<sup class="ref"><a href="#src">[13]</a></sup>。</div>
+        <div class="case-body" contenteditable="true">字节小云雀短剧Agent（搭载Seedance 2.0）帮助创友传媒完成60集漫剧制作。这是目前公开报道中AI剧较强的效率案例，可作为评估生成式视频工具链落地能力的参照<sup class="ref"><a href="#src">[13]</a></sup>。</div>
         <div class="case-stats">
           <div><div class="case-stat-val" style="color:var(--seed)">5人·8天</div><div class="case-stat-label">团队与工期</div></div>
           <div><div class="case-stat-val" style="color:var(--seed)">1亿</div><div class="case-stat-label">上线4天播放量</div></div>
@@ -843,37 +842,37 @@ footer {
 
   <!-- GAP ANALYSIS -->
   <section>
-    <div class="section-label">Vidu 差距项与保持项</div>
-    <p class="section-note">从Vidu视角总结：哪些差距需要正视，哪些优势需要守住。严重度按对AI剧生产流程的影响排序。</p>
+    <div class="section-label">横向结论：能力差异与适用场景</div>
+    <p class="section-note">从AI剧生产流程出发，比较三款模型在写实质量、时长、工作流、交付规格与生产效率上的差异，不设单一评测主体。</p>
 
     <div class="gap-card">
-      <div class="gap-title"><span class="gap-severity sev-high">差距 · 高</span>写实人物质量落后于两家竞品</div>
-      <div class="gap-body" contenteditable="true">多家第三方实测一致指出：Vidu在动漫和风格化内容上最稳，但写实人物动作、多人场景、手势细节的伪影率明显高于Seedance和可灵<sup class="ref"><a href="#src">[2][3]</a></sup>。Artificial Analysis竞技场上，写实向的头部位置也被可灵v3和Seedance 2.0占据<sup class="ref"><a href="#src">[1]</a></sup>。问题在于：国内短剧大盘以真人向题材为主，写实短板会直接限制Vidu在AI剧市场能吃到的份额。这是当前最需要投入的方向。</div>
+      <div class="gap-title"><span class="gap-severity sev-high">质量取向</span>写实人物与风格化内容各有优势区间</div>
+      <div class="gap-body" contenteditable="true">多家第三方实测指出：Vidu在动漫、国风和其他风格化内容上更稳定，但写实人物动作、多人场景与手势细节的伪影率较高；SeedDance和可灵在写实向质量上更占优势<sup class="ref"><a href="#src">[2][3]</a></sup>。Artificial Analysis竞技场的写实向头部位置也主要由可灵v3和Seedance 2.0占据<sup class="ref"><a href="#src">[1]</a></sup>。因此，真人短剧可优先关注SeedDance与可灵，风格化漫剧则更适合继续验证Vidu。</div>
     </div>
 
     <div class="gap-card">
-      <div class="gap-title"><span class="gap-severity sev-high">差距 · 高</span>16秒单镜头时长被SeedDance拉开一倍</div>
-      <div class="gap-body" contenteditable="true">SeedDance 2.5单pass生成30秒且内部支持场景切换<sup class="ref"><a href="#src">[7]</a></sup>，Vidu Q3上限16秒。短剧单集通常60-120秒，意味着Vidu需要4-8次生成加拼接，每个拼接点都是一致性风险点。可灵的做法（15秒单次+6分镜编排）提供了另一种思路：不拼时长，拼分镜结构。Vidu Drama Agent走的是脚本驱动路线，方向对，但单镜头容量差距需要在下个版本弥补。</div>
+      <div class="gap-title"><span class="gap-severity sev-high">时长组织</span>长镜头容量与分镜编排采用不同路径</div>
+      <div class="gap-body" contenteditable="true">SeedDance 2.5支持单pass生成30秒并在内部完成场景切换<sup class="ref"><a href="#src">[7]</a></sup>；Vidu Q3单次上限16秒，更依赖多次生成后的拼接；可灵以15秒单次生成配合6分镜编排。对于60-120秒短剧，SeedDance更侧重减少拼接次数，可灵更侧重镜头结构控制，Vidu则通过Drama Agent强化脚本驱动的多段生产。</div>
     </div>
 
     <div class="gap-card">
-      <div class="gap-title"><span class="gap-severity sev-mid">差距 · 中</span>缺少现象级公开case</div>
-      <div class="gap-body" contenteditable="true">竞品生态已经跑出了《万寿独尊》这种"5人8天60集、4天1亿播放"的可传播案例<sup class="ref"><a href="#src">[13]</a></sup>。Vidu有阅文这条B端管线，但公开报道中还没有对应量级的爆款数据。对评测和市场的双重视角来说，标杆case既是能力证明也是获客素材，这个空缺应该尽快补上。</div>
+      <div class="gap-title"><span class="gap-severity sev-mid">案例成熟度</span>公开案例的可验证程度存在差异</div>
+      <div class="gap-body" contenteditable="true">SeedDance生态已出现《万寿独尊》这类“5人8天60集、4天1亿播放”的公开案例<sup class="ref"><a href="#src">[13]</a></sup>；Vidu已进入阅文等B端生产管线，但公开报道中的规模化效果数据较少；可灵的创作者覆盖与商业化更成熟，但长篇AI剧的标准化生产案例仍需进一步核验。选型时应区分模型能力、工具链能力与项目运营结果。</div>
     </div>
 
     <div class="gap-card">
-      <div class="gap-title"><span class="gap-severity sev-mid">差距 · 中</span>分辨率停留在1080p</div>
-      <div class="gap-body" contenteditable="true">SeedDance 2.5和可灵3.0都已到4K<sup class="ref"><a href="#src">[7][10]</a></sup>。短剧分发以竖屏手机端为主，1080p当前够用，所以严重度评为中而非高。但平台方（尤其出海方向）已经开始把4K作为采购门槛之一，这个差距会随时间放大。</div>
+      <div class="gap-title"><span class="gap-severity sev-mid">交付规格</span>4K能力与移动端实际需求需要分开判断</div>
+      <div class="gap-body" contenteditable="true">SeedDance 2.5和可灵3.0均支持4K，Vidu Q3当前为1080p<sup class="ref"><a href="#src">[7][10]</a></sup>。对于以竖屏手机端为主的短剧分发，1080p通常仍可满足观看需求；对于大屏、后期裁切或出海平台采购，4K会形成更明确的交付优势。分辨率应结合最终渠道判断，不能单独替代画面质量评估。</div>
     </div>
 
     <div class="gap-card strength">
-      <div class="gap-title"><span class="gap-severity sev-keep">保持 · 优势</span>剧情工具链是三家中唯一的"叙事原生"设计</div>
-      <div class="gap-body" contenteditable="true">Q3 Drama用叙事脚本+14参考资产直接驱动多场景序列，这是三家中唯一把"剧"作为一等公民的产品设计<sup class="ref"><a href="#src">[6]</a></sup>。SeedDance的剧情能力靠外部Agent（小云雀）补齐且仅企业可用，可灵的6分镜更接近分镜工具而非剧本工具。这个定位差异是Vidu最该守住的护城河。</div>
+      <div class="gap-title"><span class="gap-severity sev-keep">工作流</span>三款模型分别强化剧本、Agent与分镜控制</div>
+      <div class="gap-body" contenteditable="true">Vidu Q3 Drama以叙事脚本和14个参考资产直接驱动多场景序列，突出“叙事原生”工作流<sup class="ref"><a href="#src">[6]</a></sup>；SeedDance通过小云雀等外部Agent补齐剧情生产，目前主要面向企业；可灵的6分镜功能更接近可控分镜工具。三者并非单纯的参数高低关系，而是面向不同生产组织方式。</div>
     </div>
 
     <div class="gap-card strength">
-      <div class="gap-title"><span class="gap-severity sev-keep">保持 · 优势</span>风格化输出与生成效率</div>
-      <div class="gap-body" contenteditable="true">动漫、国风、painterly风格的稳定性被多个第三方评为公开模型第一<sup class="ref"><a href="#src">[2]</a></sup>；约10秒的生成速度对比可灵实测3分钟以上、SeedDance 5-10分钟，迭代效率优势巨大<sup class="ref"><a href="#src">[8][10]</a></sup>。漫剧赛道（网文IP改编）正好同时吃这两个优势，阅文合作也印证了这个打法。$10/月的定价进一步降低了创作者试错门槛。</div>
+      <div class="gap-title"><span class="gap-severity sev-keep">生产效率</span>生成速度、可用性与质量需要联合权衡</div>
+      <div class="gap-body" contenteditable="true">Vidu在公开实测中生成速度较快，约10秒即可完成一次生成；可灵常需3分钟以上，SeedDance实测约5-10分钟<sup class="ref"><a href="#src">[8][10]</a></sup>。但速度优势不能单独代表最终生产效率，还需结合失败率、返工次数、镜头质量与平台可用性判断。高频试错和风格化漫剧可优先关注Vidu，追求写实质量或更长单次输出时则需评估另外两款模型。</div>
     </div>
   </section>
 
@@ -992,7 +991,7 @@ footer {
 </div>
 
 <footer>
-  Vidu 模型评测报告（AI剧方向）· 所有评分与结论标注来源与置信度 · 数据截止 2026-08-04
+  生成式视频模型评测调研报告 · 所有评分与结论标注来源与置信度 · 数据截止 2026-08-04
 </footer>
 
 <script>
