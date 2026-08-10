@@ -1,8 +1,8 @@
-# Vidu Q3 Drama 竞争力评测
+# 生成式视频模型评测调研报告
 
-> AI drama model evaluation · Vidu Q3 Drama vs SeedDance 2.5 vs Kling AI 3.0
+> AI drama model research · Vidu Q3 Drama × SeedDance 2.5 × Kling AI 3.0
 
-一份面向 AI 短剧 / 漫剧生产场景的模型评测。报告在官方参数、公开盲测榜单与第三方资料交叉验证之外，加入 Vidu 与可灵的同 Prompt 对比视频，以逐镜证据检验视觉连续性和规格遵循。
+一份面向 AI 短剧 / 漫剧生产场景的生成式视频模型横向调研。报告结合官方参数、公开盲测榜单与第三方资料，对三款模型的能力差异、适用场景和共性风险进行比较，并加入 Vidu 与可灵的同 Prompt 对比视频，以逐镜证据检验视觉连续性和规格遵循。
 
 [在线阅读报告](https://marukooo11.github.io/vidu-ai-drama-evaluation/) · [下载 PDF](vidu-ai-drama-evaluation.pdf)
 
@@ -34,7 +34,7 @@
 - Vidu vs 可灵同 Prompt 对比视频及逐镜定性结论
 - 失败模式对照：手部、流体、群戏、长序列衰减、镜头控制、速度与失败率
 - 公开落地案例校准
-- Vidu 的高 / 中优先级差距与可持续优势
+- 三款模型的能力差异、适用场景与生产效率权衡
 - 分模型详评与社区真实体验
 - 21 项参考来源及检索边界说明
 
