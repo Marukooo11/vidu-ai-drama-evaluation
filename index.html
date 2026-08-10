@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidu 模型评测报告 · AI剧方向</title>
+<style>
+/* ─── Design tokens ─── */
+:root {
+  --bg:        #ECF0F8;
+  --bg2:       #E1E6F2;
+  --surface:   #FFFFFF;
+  --surface2:  #F5F7FC;
+  --border:    #D4DAE8;
+  --text:      #14192E;
+  --text2:     #4E5672;
+  --text3:     #8890AA;
+  --vidu:      #2252CC;
+  --vidu-dim:  #D6E0F9;
+  --vidu-tint: #EEF3FD;
+  --seed:      #CC2218;
+  --seed-dim:  #F9D6D4;
+  --seed-tint: #FDF3F2;
+  --kling:     #0D9966;
+  --kling-dim: #C5EAD9;
+  --kling-tint:#EDFAF4;
+  --warn:      #B45309;
+  --warn-bg:   #FEF3C7;
+  --radius:    10px;
+  --gap:       24px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:        #080C18;
+    --bg2:       #0F1525;
+    --surface:   #141828;
+    --surface2:  #1A2038;
+    --border:    #252D44;
+    --text:      #DDE2F0;
+    --text2:     #8892AA;
+    --text3:     #525C78;
+    --vidu:      #5580FF;
+    --vidu-dim:  #1A2A50;
+    --vidu-tint: #111B3A;
+    --seed:      #FF5B52;
+    --seed-dim:  #3D1514;
+    --seed-tint: #2A100F;
+    --kling:     #2DD98A;
+    --kling-dim: #0C2E1F;
+    --kling-tint:#091E14;
+    --warn:      #F59E0B;
+    --warn-bg:   #3A2A0A;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:        #080C18;
+  --bg2:       #0F1525;
+  --surface:   #141828;
+  --surface2:  #1A2038;
+  --border:    #252D44;
+  --text:      #DDE2F0;
+  --text2:     #8892AA;
+  --text3:     #525C78;
+  --vidu:      #5580FF;
+  --vidu-dim:  #1A2A50;
+  --vidu-tint: #111B3A;
+  --seed:      #FF5B52;
+  --seed-dim:  #3D1514;
+  --seed-tint: #2A100F;
+  --kling:     #2DD98A;
+  --kling-dim: #0C2E1F;
+  --kling-tint:#091E14;
+  --warn:      #F59E0B;
+  --warn-bg:   #3A2A0A;
+}
+:root[data-theme="light"] {
+  --bg:        #ECF0F8;
+  --bg2:       #E1E6F2;
+  --surface:   #FFFFFF;
+  --surface2:  #F5F7FC;
+  --border:    #D4DAE8;
+  --text:      #14192E;
+  --text2:     #4E5672;
+  --text3:     #8890AA;
+  --vidu:      #2252CC;
+  --vidu-dim:  #D6E0F9;
+  --vidu-tint: #EEF3FD;
+  --seed:      #CC2218;
+  --seed-dim:  #F9D6D4;
+  --seed-tint: #FDF3F2;
+  --kling:     #0D9966;
+  --kling-dim: #C5EAD9;
+  --kling-tint:#EDFAF4;
+  --warn:      #B45309;
+  --warn-bg:   #FEF3C7;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 15px;
+  min-height: 100vh;
+}
+
+/* ─── Sticky nav ─── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+}
+.nav-brand {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--text2);
+  text-transform: uppercase;
+}
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.theme-btn {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .15s;
+}
+.theme-btn:hover { background: var(--border); }
+.edit-notice {
+  font-size: 12px;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ─── Layout ─── */
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* ─── Hero ─── */
+.hero { padding: 56px 0 44px; }
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 16px;
+}
+.hero-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -.02em;
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+.hero-title .hl { color: var(--vidu); }
+.hero-sub {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 640px;
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+.hero-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+.meta-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--text3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.meta-chip span { font-weight: 500; color: var(--text2); }
+
+/* ─── Sections ─── */
+section { margin-bottom: 52px; }
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.section-note {
+  font-size: 13px;
+  color: var(--text3);
+  margin-bottom: 20px;
+  line-height: 1.6;
+  max-width: 760px;
+}
+
+/* ─── Model cards ─── */
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+.model-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  position: relative;
+}
+.model-card.primary { border-color: var(--vidu); background: var(--vidu-tint); }
+.primary-badge {
+  position: absolute;
+  top: -11px;
+  left: 20px;
+  background: var(--vidu);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+.model-logo {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 800;
+  margin-bottom: 12px;
+}
+.logo-vidu  { background: var(--vidu); color: #fff; }
+.logo-seed  { background: var(--seed); color: #fff; }
+.logo-kling { background: var(--kling); color: #fff; }
+.model-name { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+.model-maker { font-size: 12px; color: var(--text3); margin-bottom: 14px; }
+.model-version {
+  display: inline-block;
+  font-size: 11px; font-weight: 600;
+  padding: 2px 8px; border-radius: 5px;
+  margin-bottom: 16px;
+}
+.ver-vidu  { background: var(--vidu-dim); color: var(--vidu); }
+.ver-seed  { background: var(--seed-dim); color: var(--seed); }
+.ver-kling { background: var(--kling-dim); color: var(--kling); }
+.model-stat-row { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.model-stat { display: flex; justify-content: space-between; align-items: baseline; }
+.stat-label { color: var(--text3); }
+.stat-val { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }
+
+/* ─── Methodology ─── */
+.method-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.75;
+}
+.conf-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.conf-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text3); }
+.conf-tag {
+  display: inline-block;
+  font-size: 10px; font-weight: 700;
+  padding: 1px 7px; border-radius: 4px;
+  letter-spacing: .04em;
+  vertical-align: middle;
+}
+.conf-high { background: var(--kling-dim); color: var(--kling); }
+.conf-mid  { background: var(--warn-bg); color: var(--warn); }
+.conf-low  { background: var(--seed-dim); color: var(--seed); }
+
+/* ─── Score bars ─── */
+.score-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.score-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.score-row:last-child { border-bottom: none; }
+.score-row.header {
+  background: var(--bg2);
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+.score-row.header > div { padding: 10px 20px; border-right: 1px solid var(--border); }
+.score-row.header > div:last-child { border-right: none; }
+.score-row.header .col-model { text-align: center; }
+.score-dim {
+  padding: 12px 20px;
+  font-size: 13px; font-weight: 500;
+  border-right: 1px solid var(--border);
+  color: var(--text2);
+  line-height: 1.4;
+}
+.score-dim .refs { font-size: 10px; color: var(--text3); font-weight: 400; }
+.score-dim .refs a { color: var(--vidu); text-decoration: none; }
+.score-cell {
+  padding: 10px 20px;
+  border-right: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+  align-self: stretch;
+}
+.score-cell:last-child { border-right: none; }
+.score-bar-wrap { flex: 1; height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; }
+.score-bar { height: 100%; border-radius: 3px; width: 0; transition: width 1s cubic-bezier(.4,0,.2,1); }
+.bar-vidu  { background: var(--vidu); }
+.bar-seed  { background: var(--seed); }
+.bar-kling { background: var(--kling); }
+.score-num {
+  font-size: 13px; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  width: 28px; text-align: right; flex-shrink: 0;
+}
+.num-vidu  { color: var(--vidu); }
+.num-seed  { color: var(--seed); }
+.num-kling { color: var(--kling); }
+
+/* ─── Radar ─── */
+.radar-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+#radar-svg { flex-shrink: 0; width: 320px; height: 320px; }
+.radar-legend { display: flex; flex-direction: column; gap: 14px; }
+.legend-item { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.legend-name { font-weight: 600; }
+.legend-sub { color: var(--text3); font-size: 12px; }
+
+/* ─── Tables ─── */
+.spec-table-wrap { overflow-x: auto; }
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.spec-table th {
+  background: var(--bg2);
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 11px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.spec-table td {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+  vertical-align: top;
+  line-height: 1.6;
+}
+.spec-table tr:last-child td { border-bottom: none; }
+.spec-table td:first-child { font-weight: 500; color: var(--text); white-space: nowrap; }
+.tag {
+  display: inline-block;
+  font-size: 11px; font-weight: 600;
+  padding: 2px 8px; border-radius: 5px;
+}
+.tag-vidu  { background: var(--vidu-dim);  color: var(--vidu); }
+.tag-seed  { background: var(--seed-dim);  color: var(--seed); }
+.tag-kling { background: var(--kling-dim); color: var(--kling); }
+.tag-best  { background: var(--warn-bg); color: var(--warn); }
+sup.ref { font-size: 10px; }
+sup.ref a { color: var(--vidu); text-decoration: none; font-weight: 600; }
+
+/* ─── Analysis / gap cards ─── */
+.analysis-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gap); }
+.analysis-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.analysis-card-header {
+  padding: 14px 20px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.card-vidu  .analysis-card-header { background: var(--vidu-tint); }
+.card-seed  .analysis-card-header { background: var(--seed-tint); }
+.card-kling .analysis-card-header { background: var(--kling-tint); }
+.card-model-name { font-size: 14px; font-weight: 700; }
+.card-vidu  .card-model-name { color: var(--vidu); }
+.card-seed  .card-model-name { color: var(--seed); }
+.card-kling .card-model-name { color: var(--kling); }
+.analysis-body {
+  padding: 18px 20px;
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.75;
+}
+.analysis-body b { color: var(--text); }
+
+/* ─── Gap cards ─── */
+.gap-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--seed);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+.gap-card.strength { border-left-color: var(--kling); }
+.gap-title {
+  font-size: 15px; font-weight: 700;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 10px;
+}
+.gap-severity {
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 4px;
+  letter-spacing: .05em;
+  flex-shrink: 0;
+}
+.sev-high { background: var(--seed-dim); color: var(--seed); }
+.sev-mid  { background: var(--warn-bg); color: var(--warn); }
+.sev-keep { background: var(--kling-dim); color: var(--kling); }
+.gap-body { font-size: 13.5px; color: var(--text2); line-height: 1.75; }
+
+/* ─── Case cards ─── */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gap); }
+.case-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.case-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.case-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
+.case-body { font-size: 13px; color: var(--text2); line-height: 1.7; }
+.case-stats {
+  display: flex; gap: 18px;
+  margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.case-stat-val { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.case-stat-label { font-size: 11px; color: var(--text3); }
+
+/* ─── Sources ─── */
+.source-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 2;
+  counter-reset: src;
+}
+.source-list ol { padding-left: 22px; }
+.source-list li { margin-bottom: 2px; }
+.source-list a { color: var(--vidu); text-decoration: none; word-break: break-all; }
+.source-list a:hover { text-decoration: underline; }
+.source-note { font-size: 12px; color: var(--text3); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+/* ─── Editable ─── */
+[contenteditable="true"] { outline: none; border-radius: 4px; transition: background .15s; cursor: text; }
+[contenteditable="true"]:hover {
+  background: rgba(34, 82, 204, 0.06);
+  outline: 1px dashed rgba(34, 82, 204, 0.35);
+  outline-offset: 3px;
+}
+[contenteditable="true"]:focus {
+  background: rgba(34, 82, 204, 0.09);
+  outline: 1.5px solid var(--vidu);
+  outline-offset: 3px;
+}
+
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 24px 32px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text3);
+}
+
+@media (max-width: 840px) {
+  .model-grid, .analysis-grid, .case-grid { grid-template-columns: 1fr; }
+  .score-row { grid-template-columns: 130px 1fr 1fr 1fr; }
+  .radar-wrap { flex-direction: column; }
+  #radar-svg { width: 280px; height: 280px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-brand">Vidu 模型评测 · AI剧方向 · 2026-08</div>
+  <div class="nav-right">
+    <div class="edit-notice">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      点击任意文字即可编辑
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">切换深色</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">竞品评测报告 · 基于公开数据交叉验证</div>
+    <h1 class="hero-title"><span class="hl">Vidu Q3 Drama</span> 竞争力评测<br>对标 SeedDance 2.5 与可灵AI 3.0</h1>
+    <p class="hero-sub" contenteditable="true">本报告以Vidu为评测主体，在AI剧（短剧/漫剧）场景下对标SeedDance 2.5与可灵AI 3.0。所有评分均标注数据来源与置信度，缺陷分析基于第三方实测报告交叉验证，并给出Vidu相对竞品的差距项与保持项。报告不含厂商内部数据，全部结论可溯源。</p>
+    <div class="hero-meta">
+      <div class="meta-chip">评测主体 <span>Vidu Q3 / Q3 Drama</span></div>
+      <div class="meta-chip">竞品 <span>SeedDance 2.5 · 可灵3.0 Omni</span></div>
+      <div class="meta-chip">场景 <span>AI短剧 / 漫剧生产</span></div>
+      <div class="meta-chip">数据截止 <span>2026年8月</span></div>
+    </div>
+  </section>
+
+  <!-- METHODOLOGY -->
+  <section>
+    <div class="section-label">评测方法与置信度说明</div>
+    <div class="method-box" contenteditable="true">
+      <b>评分来源分三层：</b>① 客观参数（时长、分辨率、参考资产数、价格）直接取自官方发布，置信度高；② 竞技场数据取自 Artificial Analysis Video Arena 的盲测 Elo 排名（用户盲选两段同prompt视频投票），置信度高；③ 主观质量维度（角色一致性、缺陷表现）综合多家第三方实测报告（WaveSpeed、Atlas Cloud、Pollo AI、LiromFilms 150+次生成实测等）交叉验证，单一来源的结论标注低置信度。评分为1-10分，是上述来源的加权综合，非单一基准的换算，具体依据见每行的来源编号。
+      <div class="conf-legend">
+        <div class="conf-item"><span class="conf-tag conf-high">高</span>官方参数或多来源一致</div>
+        <div class="conf-item"><span class="conf-tag conf-mid">中</span>2个以上第三方来源，结论方向一致</div>
+        <div class="conf-item"><span class="conf-tag conf-low">低</span>单一来源或来源间有出入</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODEL CARDS -->
+  <section>
+    <div class="section-label">模型概况</div>
+    <div class="model-grid">
+      <div class="model-card primary">
+        <div class="primary-badge">评测主体</div>
+        <div class="model-logo logo-vidu">V</div>
+        <div class="model-name">Vidu</div>
+        <div class="model-maker">生数科技 · 清华系团队</div>
+        <div class="model-version ver-vidu">Q3 Drama</div>
+        <div class="model-stat-row">
+          <div class="model-stat"><span class="stat-label">单次时长</span><span class="stat-val">16秒（原生音画）</span></div>
+          <div class="model-stat"><span class="stat-label">参考资产</span><span class="stat-val">最多14个</span></div>
+          <div class="model-stat"><span class="stat-label">分辨率</span><span class="stat-val">1080p</span></div>
+          <div class="model-stat"><span class="stat-label">起步价</span><span class="stat-val">$10/月</span></div>
+        </div>
+      </div>
+      <div class="model-card">
+        <div class="model-logo logo-seed">S</div>
+        <div class="model-name">SeedDance</div>
+        <div class="model-maker">字节跳动 · 豆包大模型团队</div>
+        <div class="model-version ver-seed">2.5（企业内测）</div>
+        <div class="model-stat-row">
+          <div class="model-stat"><span class="stat-label">单次时长</span><span class="stat-val">30秒（单pass）</span></div>
+          <div class="model-stat"><span class="stat-label">参考资产</span><span class="stat-val">最多50个</span></div>
+          <div class="model-stat"><span class="stat-label">分辨率</span><span class="stat-val">4K</span></div>
+          <div class="model-stat"><span class="stat-label">接入方式</span><span class="stat-val">企业内测</span></div>
+        </div>
+      </div>
+      <div class="model-card">
+        <div class="model-logo logo-kling">K</div>
+        <div class="model-name">可灵AI</div>
+        <div class="model-maker">快手 · ARR $2.4亿（2025.12）</div>
+        <div class="model-version ver-kling">Kling 3.0 Omni</div>
+        <div class="model-stat-row">
+          <div class="model-stat"><span class="stat-label">单次时长</span><span class="stat-val">15秒 / 链式扩展3分钟</span></div>
+          <div class="model-stat"><span class="stat-label">连续镜头</span><span class="stat-val">单次6个分镜</span></div>
+          <div class="model-stat"><span class="stat-label">分辨率</span><span class="stat-val">4K</span></div>
+          <div class="model-stat"><span class="stat-label">起步价</span><span class="stat-val">$6.99/月</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCORES -->
+  <section>
+    <div class="section-label">分维度评分（满分10）</div>
+    <p class="section-note">每行标注来源编号（对应文末参考来源）与置信度。评分是来源证据的综合判断，来源之间有出入的维度已降档置信度。</p>
+    <div class="score-table" id="scoreTable">
+      <div class="score-row header">
+        <div>评测维度</div>
+        <div class="col-model" style="color:var(--vidu)">Vidu</div>
+        <div class="col-model" style="color:var(--seed)">SeedDance</div>
+        <div class="col-model" style="color:var(--kling)">可灵AI</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RADAR -->
+  <section>
+    <div class="section-label">能力雷达图</div>
+    <div class="radar-wrap">
+      <svg id="radar-svg" viewBox="0 0 320 320"></svg>
+      <div>
+        <div class="radar-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--vidu)"></div>
+            <div>
+              <div class="legend-name" style="color:var(--vidu)">Vidu Q3 Drama</div>
+              <div class="legend-sub">剧情工具链与风格化领先，时长与写实是短板</div>
+            </div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--seed)"></div>
+            <div>
+              <div class="legend-name" style="color:var(--seed)">SeedDance 2.5</div>
+              <div class="legend-sub">参数天花板最高，可用性最差</div>
+            </div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--kling)"></div>
+            <div>
+              <div class="legend-name" style="color:var(--kling)">可灵AI 3.0 Omni</div>
+              <div class="legend-sub">写实与商业化强，可靠性与音频弱</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:24px; font-size:12px; color:var(--text3); max-width:260px; line-height:1.6;" contenteditable="true">
+          雷达图8个维度与评分表前8行一致：角色一致性 · 单镜头时长 · 参考容量 · 剧情工具链 · 音画同步 · 写实质量 · 风格化 · 生成可靠性
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAILURE MODES -->
+  <section>
+    <div class="section-label">缺陷对比：三家都在哪里翻车</div>
+    <p class="section-note">评测模型不能只看长板。下表汇总第三方实测中报告的典型失败模式，来源编号见文末。"无公开数据"表示未检索到可靠来源，不代表不存在问题。</p>
+    <div class="spec-table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>失败模式</th>
+            <th style="color:var(--vidu)">Vidu Q3</th>
+            <th style="color:var(--seed)">SeedDance 2.0/2.5</th>
+            <th style="color:var(--kling)">可灵AI 3.0</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>手部细节</td>
+            <td>手指细节易糊，精细手势出伪影<sup class="ref"><a href="#src">[4]</a></sup></td>
+            <td>高速动作下肢体拉伸、穿模、重影<sup class="ref"><a href="#src">[8]</a></sup></td>
+            <td>手指特写精细动作（打字、演奏）仍会崩<sup class="ref"><a href="#src">[10]</a></sup></td>
+          </tr>
+          <tr>
+            <td>流体/物理</td>
+            <td>快速流体湍流被过度平滑<sup class="ref"><a href="#src">[5]</a></sup></td>
+            <td>玻璃后多层运动处理失败<sup class="ref"><a href="#src">[8]</a></sup></td>
+            <td>球类瞬移、接触感虚假，流体落后于Sora 2<sup class="ref"><a href="#src">[10]</a></sup></td>
+          </tr>
+          <tr>
+            <td>多人群戏</td>
+            <td>多人场景、多焦点动作易闪烁伪影<sup class="ref"><a href="#src">[3]</a></sup></td>
+            <td>重叠肢体的复杂群戏出伪影<sup class="ref"><a href="#src">[8]</a></sup></td>
+            <td>超过5-6人时面部模糊融合<sup class="ref"><a href="#src">[10]</a></sup></td>
+          </tr>
+          <tr>
+            <td>长序列衰减</td>
+            <td>16秒内稳定，更长叙事必须拼接<sup class="ref"><a href="#src">[3]</a></sup></td>
+            <td>2.0版超过6秒连贯性下降（2.5宣称改善，无第三方复测）<sup class="ref"><a href="#src">[8][9]</a></sup></td>
+            <td>链式扩展30-60秒后角色漂移、光照偏移<sup class="ref"><a href="#src">[12]</a></sup></td>
+          </tr>
+          <tr>
+            <td>镜头控制</td>
+            <td>出现未指令的镜头横移（camera drift）<sup class="ref"><a href="#src">[4]</a></sup></td>
+            <td>纯文本驱动时表情单一、面部可控性弱<sup class="ref"><a href="#src">[8]</a></sup></td>
+            <td>多分镜内偶发镜头逻辑混乱<sup class="ref"><a href="#src">[11]</a></sup></td>
+          </tr>
+          <tr>
+            <td>生成速度</td>
+            <td>约10秒/片段，三家最快<sup class="ref"><a href="#src">[2]</a></sup></td>
+            <td>10秒视频需5-10分钟<sup class="ref"><a href="#src">[8]</a></sup></td>
+            <td>Pro档3分钟以上，高峰排队实测30-47分钟<sup class="ref"><a href="#src">[10]</a></sup></td>
+          </tr>
+          <tr>
+            <td>生成失败率</td>
+            <td>无公开数据</td>
+            <td>无公开数据</td>
+            <td>第三方实测40-60%生成含瑕疵，失败仍扣积分<sup class="ref"><a href="#src">[11]</a></sup>（单一来源，低置信）</td>
+          </tr>
+          <tr>
+            <td>内容审查</td>
+            <td>常规</td>
+            <td>好莱坞IP诉讼威胁后过滤极严，误伤率高<sup class="ref"><a href="#src">[8]</a></sup></td>
+            <td>常规</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section>
+    <div class="section-label">典型 Case</div>
+    <p class="section-note">三个可查证的落地案例，用于校准"参数领先"和"生产可用"之间的差距。</p>
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="case-eyebrow" style="color:var(--seed)">竞品标杆 · SeedDance生态</div>
+        <div class="case-title" contenteditable="true">《万寿独尊》60集漫剧</div>
+        <div class="case-body" contenteditable="true">字节小云雀短剧Agent（搭载Seedance 2.0）帮助创友传媒完成60集漫剧制作。这是目前公开报道中AI剧最强的效率数据，也是Vidu生态需要对标的基准线<sup class="ref"><a href="#src">[13]</a></sup>。</div>
+        <div class="case-stats">
+          <div><div class="case-stat-val" style="color:var(--seed)">5人·8天</div><div class="case-stat-label">团队与工期</div></div>
+          <div><div class="case-stat-val" style="color:var(--seed)">1亿</div><div class="case-stat-label">上线4天播放量</div></div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-eyebrow" style="color:var(--vidu)">Vidu · B端集成</div>
+        <div class="case-title" contenteditable="true">阅文AI漫剧助手接入Vidu</div>
+        <div class="case-body" contenteditable="true">2026年1月，Vidu作为图生视频引擎接入阅文集团AI漫剧助手，进入网文IP改编漫剧的生产管线。这是Vidu在AI剧赛道最重要的渠道落地，但公开报道中尚无对应的爆款播放数据<sup class="ref"><a href="#src">[14]</a></sup>。</div>
+        <div class="case-stats">
+          <div><div class="case-stat-val" style="color:var(--vidu)">2026.01</div><div class="case-stat-label">接入时间</div></div>
+          <div><div class="case-stat-val" style="color:var(--vidu)">IP漫剧</div><div class="case-stat-label">场景</div></div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-eyebrow" style="color:var(--vidu)">Vidu · 产品定位</div>
+        <div class="case-title" contenteditable="true">SXSW 2026动画剧集方案</div>
+        <div class="case-body" contenteditable="true">生数科技在SXSW 2026发布动画剧集生产方案：Q3 Drama以叙事脚本+最多14个参考资产驱动，官方口径称参考生视频相比传统图生视频一致性成功率提升70%以上。注意这是厂商自报数据，尚无第三方复测<sup class="ref"><a href="#src">[6][15]</a></sup>。</div>
+        <div class="case-stats">
+          <div><div class="case-stat-val" style="color:var(--vidu)">+70%</div><div class="case-stat-label">一致性提升（官方）</div></div>
+          <div><div class="case-stat-val" style="color:var(--vidu)">14个</div><div class="case-stat-label">参考资产上限</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAP ANALYSIS -->
+  <section>
+    <div class="section-label">Vidu 差距项与保持项</div>
+    <p class="section-note">从Vidu视角总结：哪些差距需要正视，哪些优势需要守住。严重度按对AI剧生产流程的影响排序。</p>
+
+    <div class="gap-card">
+      <div class="gap-title"><span class="gap-severity sev-high">差距 · 高</span>写实人物质量落后于两家竞品</div>
+      <div class="gap-body" contenteditable="true">多家第三方实测一致指出：Vidu在动漫和风格化内容上最稳，但写实人物动作、多人场景、手势细节的伪影率明显高于Seedance和可灵<sup class="ref"><a href="#src">[2][3]</a></sup>。Artificial Analysis竞技场上，写实向的头部位置也被可灵v3和Seedance 2.0占据<sup class="ref"><a href="#src">[1]</a></sup>。问题在于：国内短剧大盘以真人向题材为主，写实短板会直接限制Vidu在AI剧市场能吃到的份额。这是当前最需要投入的方向。</div>
+    </div>
+
+    <div class="gap-card">
+      <div class="gap-title"><span class="gap-severity sev-high">差距 · 高</span>16秒单镜头时长被SeedDance拉开一倍</div>
+      <div class="gap-body" contenteditable="true">SeedDance 2.5单pass生成30秒且内部支持场景切换<sup class="ref"><a href="#src">[7]</a></sup>，Vidu Q3上限16秒。短剧单集通常60-120秒，意味着Vidu需要4-8次生成加拼接，每个拼接点都是一致性风险点。可灵的做法（15秒单次+6分镜编排）提供了另一种思路：不拼时长，拼分镜结构。Vidu Drama Agent走的是脚本驱动路线，方向对，但单镜头容量差距需要在下个版本弥补。</div>
+    </div>
+
+    <div class="gap-card">
+      <div class="gap-title"><span class="gap-severity sev-mid">差距 · 中</span>缺少现象级公开case</div>
+      <div class="gap-body" contenteditable="true">竞品生态已经跑出了《万寿独尊》这种"5人8天60集、4天1亿播放"的可传播案例<sup class="ref"><a href="#src">[13]</a></sup>。Vidu有阅文这条B端管线，但公开报道中还没有对应量级的爆款数据。对评测和市场的双重视角来说，标杆case既是能力证明也是获客素材，这个空缺应该尽快补上。</div>
+    </div>
+
+    <div class="gap-card">
+      <div class="gap-title"><span class="gap-severity sev-mid">差距 · 中</span>分辨率停留在1080p</div>
+      <div class="gap-body" contenteditable="true">SeedDance 2.5和可灵3.0都已到4K<sup class="ref"><a href="#src">[7][10]</a></sup>。短剧分发以竖屏手机端为主，1080p当前够用，所以严重度评为中而非高。但平台方（尤其出海方向）已经开始把4K作为采购门槛之一，这个差距会随时间放大。</div>
+    </div>
+
+    <div class="gap-card strength">
+      <div class="gap-title"><span class="gap-severity sev-keep">保持 · 优势</span>剧情工具链是三家中唯一的"叙事原生"设计</div>
+      <div class="gap-body" contenteditable="true">Q3 Drama用叙事脚本+14参考资产直接驱动多场景序列，这是三家中唯一把"剧"作为一等公民的产品设计<sup class="ref"><a href="#src">[6]</a></sup>。SeedDance的剧情能力靠外部Agent（小云雀）补齐且仅企业可用，可灵的6分镜更接近分镜工具而非剧本工具。这个定位差异是Vidu最该守住的护城河。</div>
+    </div>
+
+    <div class="gap-card strength">
+      <div class="gap-title"><span class="gap-severity sev-keep">保持 · 优势</span>风格化输出与生成效率</div>
+      <div class="gap-body" contenteditable="true">动漫、国风、painterly风格的稳定性被多个第三方评为公开模型第一<sup class="ref"><a href="#src">[2]</a></sup>；约10秒的生成速度对比可灵实测3分钟以上、SeedDance 5-10分钟，迭代效率优势巨大<sup class="ref"><a href="#src">[8][10]</a></sup>。漫剧赛道（网文IP改编）正好同时吃这两个优势，阅文合作也印证了这个打法。$10/月的定价进一步降低了创作者试错门槛。</div>
+    </div>
+  </section>
+
+  <!-- ANALYSIS -->
+  <section>
+    <div class="section-label">分模型详评</div>
+    <div class="analysis-grid">
+      <div class="analysis-card card-vidu">
+        <div class="analysis-card-header">
+          <div class="model-logo logo-vidu" style="width:28px;height:28px;font-size:13px;margin:0">V</div>
+          <div class="card-model-name">Vidu Q3 Drama</div>
+        </div>
+        <div class="analysis-body" contenteditable="true">
+          <b>长板：</b>叙事原生的产品设计（脚本+14参考资产）、风格化输出稳定性、约10秒的生成速度、$10/月的入门价<sup class="ref"><a href="#src">[2][6]</a></sup>。<br><br>
+          <b>短板：</b>写实人物动作与多人场景伪影率高、手指细节易糊、快速流体被平滑、出现未指令的镜头漂移、16秒时长需拼接<sup class="ref"><a href="#src">[3][4][5]</a></sup>。<br><br>
+          <b>数据注意：</b>"一致性提升70%+"是官方口径，无第三方复测，引用时需注明。
+        </div>
+      </div>
+      <div class="analysis-card card-seed">
+        <div class="analysis-card-header">
+          <div class="model-logo logo-seed" style="width:28px;height:28px;font-size:13px;margin:0">S</div>
+          <div class="card-model-name">SeedDance 2.5</div>
+        </div>
+        <div class="analysis-body" contenteditable="true">
+          <b>长板：</b>30秒单pass、50参考输入、4K、竞技场图生视频Elo第一梯队、物理表现被多家评为最佳<sup class="ref"><a href="#src">[1][7]</a></sup>。<br><br>
+          <b>短板：</b>企业内测未对C端开放、生成速度慢（10秒视频5-10分钟）、内容过滤极严、纯文本驱动时表情单一<sup class="ref"><a href="#src">[8]</a></sup>。<br><br>
+          <b>数据注意：</b>2.5版官方未发布标准化基准数据（无对比胜率、无公开榜单成绩、无评测协议），第三方对2.5的评价多基于官方demo，置信度整体偏低<sup class="ref"><a href="#src">[9]</a></sup>。
+        </div>
+      </div>
+      <div class="analysis-card card-kling">
+        <div class="analysis-card-header">
+          <div class="model-logo logo-kling" style="width:28px;height:28px;font-size:13px;margin:0">K</div>
+          <div class="card-model-name">可灵AI 3.0</div>
+        </div>
+        <div class="analysis-body" contenteditable="true">
+          <b>长板：</b>竞技场文生视频榜第一（arena分1934）、6分镜单次编排、Elements 3.0视频参考、皮肤渲染质量、商业化最成熟<sup class="ref"><a href="#src">[1][10]</a></sup>。<br><br>
+          <b>短板：</b>生成慢且高峰排队严重（实测最长47分钟）、链式扩展30-60秒后角色漂移、口型同步被评为"研发工具级"、群戏超5-6人面部融合<sup class="ref"><a href="#src">[10][12]</a></sup>。<br><br>
+          <b>数据注意：</b>"3分钟视频"是链式扩展能力而非单次生成，且伴随质量衰减；"40-60%失败率"为单一来源实测，低置信度<sup class="ref"><a href="#src">[11]</a></sup>。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY VOICE -->
+  <section>
+    <div class="section-label">社区真实体验</div>
+    <p class="section-note">来自知乎、创作者社区和海外用户论坛的实际使用反馈，与官方参数和第三方评测互为补充。社区声音属于个体经验，样本有偏，整体按中低置信度处理；知乎正文有反爬限制，部分引述来自检索摘要，已在来源中注明。</p>
+    <div class="analysis-grid">
+      <div class="analysis-card card-vidu">
+        <div class="analysis-card-header">
+          <div class="model-logo logo-vidu" style="width:28px;height:28px;font-size:13px;margin:0">V</div>
+          <div class="card-model-name">Vidu · 社区口碑</div>
+        </div>
+        <div class="analysis-body" contenteditable="true">
+          <b>用户认可的点：</b>声画同出被创作者反复提到，"配音+对口型+补音效从必选项变成可选项"，返工链条明显变短<sup class="ref"><a href="#src">[17][18]</a></sup>；篝火噼啪声、夜晚环境音的分层效果有用户称为质变<sup class="ref"><a href="#src">[4][20]</a></sup>。<br><br>
+          <b>用户吐槽的点：</b>镜头横摇时角色特征会漂移，远景人脸畸变；口型能对上节奏但音素细节对不齐<sup class="ref"><a href="#src">[20]</a></sup>。<br><br>
+          <b>甄别提醒：</b>知乎有一篇"Vidu已登顶全球第一"的专栏文，行文偏宣传口径，疑似厂商投放，引用需谨慎<sup class="ref"><a href="#src">[19]</a></sup>。
+        </div>
+      </div>
+      <div class="analysis-card card-seed">
+        <div class="analysis-card-header">
+          <div class="model-logo logo-seed" style="width:28px;height:28px;font-size:13px;margin:0">S</div>
+          <div class="card-model-name">SeedDance/即梦 · 社区口碑</div>
+        </div>
+        <div class="analysis-body" contenteditable="true">
+          <b>用户认可的点：</b>知乎用户对即梦端Seedance 2.0的高频评价是"开箱即用、中文友好、动画稳定、生成快、没有学习成本，对新人极其友好"<sup class="ref"><a href="#src">[16]</a></sup>。创作者实测里动作场景的"导演感"讨论度最高<sup class="ref"><a href="#src">[17]</a></sup>。<br><br>
+          <b>用户吐槽的点：</b>内容过滤严格导致部分正常题材被误杀（好莱坞IP诉讼后收紧）<sup class="ref"><a href="#src">[8]</a></sup>。<br><br>
+          <b>甄别提醒：</b>C端用户实际摸到的是即梦里的Seedance 2.0，社区好评不能直接迁移到还在企业内测的2.5。
+        </div>
+      </div>
+      <div class="analysis-card card-kling">
+        <div class="analysis-card-header">
+          <div class="model-logo logo-kling" style="width:28px;height:28px;font-size:13px;margin:0">K</div>
+          <div class="card-model-name">可灵AI · 社区口碑</div>
+        </div>
+        <div class="analysis-body" contenteditable="true">
+          <b>用户认可的点：</b>真人质感和多分镜编排是创作者社区的主要付费理由；摄影师Chase Jarvis的个人实测称其为"真正的AI导演"<sup class="ref"><a href="#src">[10]</a></sup>。<br><br>
+          <b>用户吐槽的点：</b>集中在三件事：高峰期排队严重且免费用户被降权；生成失败不退积分；社区流传的对策是"半夜去生成"<sup class="ref"><a href="#src">[21]</a></sup>。这与第三方实测的排队47分钟、失败率数据相互印证。<br><br>
+          <b>甄别提醒：</b>Reddit原帖检索受平台限制，上述海外用户反馈来自问题汇总页转述，非一手帖子。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="src">
+    <div class="section-label">参考来源</div>
+    <div class="source-list">
+      <ol>
+        <li>Artificial Analysis Video Arena（盲测Elo榜）— <a href="https://artificialanalysis.ai/video/leaderboard/image-to-video" target="_blank" rel="noopener">artificialanalysis.ai/video/leaderboard</a>；榜单快照转引自 <a href="https://techsy.io/en/blog/best-ai-video-models" target="_blank" rel="noopener">TECHSY（2026.08）</a></li>
+        <li>WeShop AI《Seedance 2.0 vs Kling 3.0 vs Vidu Q3》横评 — <a href="https://www.weshop.ai/blog/seedance-2-0-vs-kling-3-0-vs-vidu-q3-the-ultimate-ai-video-battle-in-2026/" target="_blank" rel="noopener">weshop.ai</a></li>
+        <li>WaveSpeed《Vidu Q3 Review》多模型对比实测 — <a href="https://wavespeed.ai/blog/posts/vidu-q3-review-comparison-sora-2-veo-3-seedance-wan-grok-2026/" target="_blank" rel="noopener">wavespeed.ai</a></li>
+        <li>Pollo AI《Vidu Q3 Review》实测（手指、镜头漂移问题）— <a href="https://pollo.ai/hub/vidu-q3-review" target="_blank" rel="noopener">pollo.ai/hub/vidu-q3-review</a></li>
+        <li>Atlas Cloud《Vidu Q3 vs Kling 3.0 物理表现对比》— <a href="https://www.atlascloud.ai/blog/guides/vidu-q3-vs-kling-30-which-ai-video-model-wins-for-real-world-physics" target="_blank" rel="noopener">atlascloud.ai</a></li>
+        <li>生数科技 SXSW 2026 动画剧集方案发布（AIThority通稿）— <a href="https://aithority.com/machine-learning/vidu-unveils-the-worlds-first-ai-solution-for-animated-series-production-at-sxsw-2026/" target="_blank" rel="noopener">aithority.com</a></li>
+        <li>TechTimes《Seedance 2.5：原生30秒无拼接》（火山引擎FORCE大会，2026.06.23）— <a href="https://www.techtimes.com/articles/318975/20260624/bytedance-seedance-25-native-30-second-ai-video-no-stitching-required.htm" target="_blank" rel="noopener">techtimes.com</a></li>
+        <li>WaveSpeed《Seedance 2.0 五大问题实测》— <a href="https://wavespeed.ai/blog/posts/seedance-2-0-review-issues-and-alternatives/" target="_blank" rel="noopener">wavespeed.ai</a></li>
+        <li>Seedance.tv《Seedance 2.5：官方demo证明了什么、没证明什么》（指出官方未公布基准数据）— <a href="https://www.seedance.tv/blog/seedance-2-5-review-2026" target="_blank" rel="noopener">seedance.tv</a></li>
+        <li>Chase Jarvis《Kling 3.0 实测》（排队时长、群戏、物理问题）— <a href="https://chasejarvis.com/blog/kling-3-0-ai-video-is-here-my-100-honest-review/" target="_blank" rel="noopener">chasejarvis.com</a></li>
+        <li>SeaArt《Kling 3.0 Review》（失败率与积分消耗）— <a href="https://www.seaart.ai/blog/kling-3-0-review" target="_blank" rel="noopener">seaart.ai</a></li>
+        <li>LiromFilms《Kling 2.6 vs 3.0 vs Seedance 2.0：150+次生成实测》（链式衰减）— <a href="https://liromfilms.com/kling-2-6-vs-kling-3-0-vs-seedance-2-0-what-i-learned-after-150-generations/" target="_blank" rel="noopener">liromfilms.com</a></li>
+        <li>澎湃新闻《AI闯短剧：当10万字剧本一键成片》（《万寿独尊》case）— <a href="https://www.thepaper.cn/newsDetail_forward_32829833" target="_blank" rel="noopener">thepaper.cn</a></li>
+        <li>掘金《AI漫剧创作实战全攻略（2026版）》（阅文接入Vidu）— <a href="https://juejin.cn/post/7626003597823410202" target="_blank" rel="noopener">juejin.cn</a></li>
+        <li>Vidu官方 Q3 产品页 — <a href="https://www.vidu.com/vidu-q3" target="_blank" rel="noopener">vidu.com/vidu-q3</a></li>
+        <li>知乎问题《如何评价即梦新发布的视频模型 Seedance 2.0？》（用户口碑，正文有反爬限制，引述来自检索摘要）— <a href="https://www.zhihu.com/question/2003476733446349730" target="_blank" rel="noopener">zhihu.com</a></li>
+        <li>腾讯新闻·创作者实测《免费Seedance2.0 vs 可灵3.0 vs Vidu Q3，谁是动作片AI导演之王?》— <a href="https://news.qq.com/rain/a/20260207A03DAE00" target="_blank" rel="noopener">news.qq.com</a></li>
+        <li>CSDN《AI短剧生成工具深度对比：即梦AI、可灵AI与Vidu全面评测》— <a href="https://blog.csdn.net/u014177256/article/details/157644721" target="_blank" rel="noopener">blog.csdn.net</a></li>
+        <li>知乎专栏《当业界热议Seedance的"导演感"时，Vidu已登顶全球第一》（行文偏宣传口径，疑似厂商投放，谨慎引用）— <a href="https://zhuanlan.zhihu.com/p/2014395483477517611" target="_blank" rel="noopener">zhuanlan.zhihu.com</a></li>
+        <li>Deevid《Vidu Q3 Review》（用户视角：口型音素、运镜漂移问题）— <a href="https://deevid.ai/blog/vidu-q3-review" target="_blank" rel="noopener">deevid.ai</a></li>
+        <li>QWE AI Academy《Why Your Kling AI Videos Fail》及 kling3.pro 常见问题汇总（用户吐槽汇总：高峰排队、免费降权、失败不退积分）— <a href="https://www.qwe.edu.pl/tutorial/how-to-use-kling-ai-video-generation/" target="_blank" rel="noopener">qwe.edu.pl</a> / <a href="https://kling3.pro/blog/why-isnt-kling-ai-working" target="_blank" rel="noopener">kling3.pro</a></li>
+      </ol>
+      <div class="source-note">检索与交叉验证日期：2026年8月4日，社区来源补充于8月6日。社区口碑（来源16-21）为个体经验，样本有偏，按中低置信度处理；Reddit原帖检索受平台限制，海外用户反馈来自汇总页转述。SeedDance 2.5处于企业内测期，其第三方评测样本量小，相关结论后续需复核；Artificial Analysis榜单为动态数据，引用时请以当日快照为准。</div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Vidu 模型评测报告（AI剧方向）· 所有评分与结论标注来源与置信度 · 数据截止 2026-08-04
+</footer>
+
+<script>
+// ─── Score data: [dim, vidu, seed, kling, refs, confidence] ───
+const dims = [
+  { label: '角色一致性',   vidu: 8.5, seed: 9.0, kling: 8.5, refs: '[2][3][8]', conf: 'mid' },
+  { label: '单镜头时长',   vidu: 6.0, seed: 9.5, kling: 7.5, refs: '[7][10]',   conf: 'high' },
+  { label: '参考资产容量', vidu: 7.0, seed:10.0, kling: 7.5, refs: '[7][15]',   conf: 'high' },
+  { label: '剧情工具链',   vidu: 9.5, seed: 7.0, kling: 7.5, refs: '[6][13]',   conf: 'mid' },
+  { label: '音画同步',     vidu: 8.5, seed: 9.0, kling: 7.0, refs: '[3][10]',   conf: 'mid' },
+  { label: '写实质量',     vidu: 7.0, seed: 9.5, kling: 9.0, refs: '[1][2]',    conf: 'high' },
+  { label: '风格化输出',   vidu: 9.5, seed: 7.0, kling: 7.0, refs: '[2][3]',    conf: 'mid' },
+  { label: '生成可靠性',   vidu: 8.0, seed: 7.0, kling: 6.0, refs: '[8][10][11]', conf: 'low' },
+  { label: 'C端可用性',   vidu: 9.0, seed: 4.0, kling: 9.0, refs: '[7]',       conf: 'high' },
+  { label: '性价比',       vidu: 9.5, seed: 5.5, kling: 7.0, refs: '官方定价页', conf: 'high' },
+];
+const confLabel = { high: '高', mid: '中', low: '低' };
+
+const table = document.getElementById('scoreTable');
+dims.forEach(d => {
+  const row = document.createElement('div');
+  row.className = 'score-row';
+  row.innerHTML = `
+    <div class="score-dim">${d.label}
+      <span class="conf-tag conf-${d.conf}">${confLabel[d.conf]}</span><br>
+      <span class="refs">来源 <a href="#src">${d.refs}</a></span>
+    </div>
+    <div class="score-cell">
+      <div class="score-bar-wrap"><div class="score-bar bar-vidu" data-val="${d.vidu}"></div></div>
+      <div class="score-num num-vidu">${d.vidu}</div>
+    </div>
+    <div class="score-cell">
+      <div class="score-bar-wrap"><div class="score-bar bar-seed" data-val="${d.seed}"></div></div>
+      <div class="score-num num-seed">${d.seed}</div>
+    </div>
+    <div class="score-cell">
+      <div class="score-bar-wrap"><div class="score-bar bar-kling" data-val="${d.kling}"></div></div>
+      <div class="score-num num-kling">${d.kling}</div>
+    </div>
+  `;
+  table.appendChild(row);
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.score-bar').forEach(bar => {
+        bar.style.width = (bar.dataset.val / 10 * 100) + '%';
+      });
+      observer.disconnect();
+    }
+  });
+}, { threshold: 0.15 });
+observer.observe(table);
+
+// ─── Radar (first 8 dims) ───
+const axes = dims.slice(0, 8).map(d => d.label);
+const N = axes.length;
+const cx = 160, cy = 160, R = 108;
+const viduScores  = dims.slice(0, 8).map(d => d.vidu);
+const seedScores  = dims.slice(0, 8).map(d => d.seed);
+const klingScores = dims.slice(0, 8).map(d => d.kling);
+
+function pt(i, val, maxR) {
+  const angle = (2 * Math.PI * i / N) - Math.PI / 2;
+  const r = (val / 10) * maxR;
+  return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+}
+function polygon(scores, maxR) {
+  return scores.map((v, i) => { const p = pt(i, v, maxR); return `${p.x},${p.y}`; }).join(' ');
+}
+const svg = document.getElementById('radar-svg');
+const NS = 'http://www.w3.org/2000/svg';
+
+[2, 4, 6, 8, 10].forEach(level => {
+  const poly = document.createElementNS(NS, 'polygon');
+  poly.setAttribute('points', polygon(Array(N).fill(level), R));
+  poly.setAttribute('fill', 'none');
+  poly.setAttribute('stroke', 'var(--border)');
+  poly.setAttribute('stroke-width', '1');
+  svg.appendChild(poly);
+});
+for (let i = 0; i < N; i++) {
+  const p = pt(i, 10, R);
+  const line = document.createElementNS(NS, 'line');
+  line.setAttribute('x1', cx); line.setAttribute('y1', cy);
+  line.setAttribute('x2', p.x); line.setAttribute('y2', p.y);
+  line.setAttribute('stroke', 'var(--border)');
+  svg.appendChild(line);
+}
+for (let i = 0; i < N; i++) {
+  const angle = (2 * Math.PI * i / N) - Math.PI / 2;
+  const tx = cx + (R + 20) * Math.cos(angle);
+  const ty = cy + (R + 20) * Math.sin(angle);
+  const text = document.createElementNS(NS, 'text');
+  text.setAttribute('x', tx); text.setAttribute('y', ty);
+  text.setAttribute('text-anchor', 'middle');
+  text.setAttribute('dominant-baseline', 'middle');
+  text.setAttribute('font-size', '9');
+  text.setAttribute('fill', 'var(--text3)');
+  text.textContent = axes[i];
+  svg.appendChild(text);
+}
+[
+  { scores: klingScores, color: 'var(--kling)', opacity: '.18' },
+  { scores: seedScores,  color: 'var(--seed)',  opacity: '.18' },
+  { scores: viduScores,  color: 'var(--vidu)',  opacity: '.25' },
+].forEach(({ scores, color, opacity }) => {
+  const fill = document.createElementNS(NS, 'polygon');
+  fill.setAttribute('points', polygon(scores, R));
+  fill.setAttribute('fill', color);
+  fill.setAttribute('fill-opacity', opacity);
+  fill.setAttribute('stroke', color);
+  fill.setAttribute('stroke-width', '2');
+  fill.setAttribute('stroke-opacity', '.8');
+  svg.appendChild(fill);
+});
+viduScores.forEach((v, i) => {
+  const p = pt(i, v, R);
+  const dot = document.createElementNS(NS, 'circle');
+  dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); dot.setAttribute('r', '3.5');
+  dot.setAttribute('fill', 'var(--vidu)');
+  svg.appendChild(dot);
+});
+
+// ─── Theme toggle ───
+let darkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+function toggleTheme() {
+  darkMode = !darkMode;
+  document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
+  document.getElementById('themeBtn').textContent = darkMode ? '切换浅色' : '切换深色';
+}
+</script>
+</body>
+</html>
