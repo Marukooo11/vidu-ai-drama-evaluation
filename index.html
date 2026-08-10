@@ -294,11 +294,19 @@ section { margin-bottom: 52px; }
 .conf-low  { background: var(--seed-dim); color: var(--seed); }
 
 /* ─── Score bars ─── */
+.score-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  border-radius: var(--radius);
+}
 .score-table {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
+  min-width: 620px;
 }
 .score-row {
   display: grid;
@@ -649,12 +657,14 @@ footer {
   <section>
     <div class="section-label">分维度评分（满分10）</div>
     <p class="section-note">每行标注来源编号（对应文末参考来源）与置信度。评分是来源证据的综合判断，来源之间有出入的维度已降档置信度。</p>
-    <div class="score-table" id="scoreTable">
-      <div class="score-row header">
-        <div>评测维度</div>
-        <div class="col-model" style="color:var(--vidu)">Vidu</div>
-        <div class="col-model" style="color:var(--seed)">SeedDance</div>
-        <div class="col-model" style="color:var(--kling)">可灵AI</div>
+    <div class="score-table-scroll" role="region" aria-label="分维度评分表，可横向滚动" tabindex="0">
+      <div class="score-table" id="scoreTable">
+        <div class="score-row header">
+          <div>评测维度</div>
+          <div class="col-model" style="color:var(--vidu)">Vidu</div>
+          <div class="col-model" style="color:var(--seed)">SeedDance</div>
+          <div class="col-model" style="color:var(--kling)">可灵AI</div>
+        </div>
       </div>
     </div>
   </section>
